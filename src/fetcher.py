@@ -33,9 +33,13 @@ async def fetch_latest_vulnerabilities():
                     summary = item.get("summary", "No description available")
                     html_url = item.get("html_url", "https://github.com/advisories")
                     
-                    # Extract CVSS score if available
-                    cvss = item.get("cvss", {})
-                    cvss_score = cvss.get("score", 0.0) if cvss else 0.0
+                    # Extract and safely convert CVSS score if available
+                    cvss_data = item.get("cvss")
+                    if cvss_data and isinstance(cvss_data, dict):
+                        raw_score = cvss_data.get("score")
+                        cvss_score = float(raw_score) if raw_score is not None else 0.0
+                    else:
+                        cvss_score = 0.0
 
                     # Extract affected product/package name
                     affected = item.get("affected", [])
@@ -44,7 +48,7 @@ async def fetch_latest_vulnerabilities():
                     vulnerabilities.append({
                         "cve_id": cve_id,
                         "product": product,
-                        "cvss_score": float(cvss_score),
+                        "cvss_score": cvss_score,
                         "summary": summary,
                         "url": html_url
                     })
