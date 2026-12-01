@@ -22,28 +22,52 @@ A lightweight, asynchronous security monitoring tool designed to track the lates
 
 ---
 
-## Local Installation & Setup
-
-1. Clone the repository:
-   git clone [https://github.com/your-username/vuln-monitor.git](https://github.com/your-username/vuln-monitor.git)
-   cd vuln-monitor
-
-2. Install dependencies:
-   pip install -r requirements.txt
-
-3. Configure environment variables:
-   Create a .env file in the root directory and add your credentials:
-   BOT_TOKEN=your_telegram_bot_token_here
-   CHAT_ID=your_telegram_chat_id_here
-
-4. Run the monitor:
-   python main.py
+## Project Structure
+- main.py: The core entry point that orchestrates asynchronous vulnerability checks, database management, and alert dispatching.
+- src/fetcher.py: Handles high-performance asynchronous requests to the GitHub Advisories API with built-in error handling, CVSS score sanitization, and parsing.
+- src/database.py: Manages local data persistence using aiosqlite to store processed CVEs and prevent duplicate alerts.
+- src/notifier.py: Integrates with the Telegram Bot API to deliver formatted notifications with error management.
+- .github/workflows/check.yml: Defines the CI/CD pipeline for automated cloud execution via GitHub Actions.
+- requirements.txt: Lists all essential Python package dependencies.
 
 ---
 
-## GitHub Actions Automation
+## Local Installation & Setup
+
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/your-username/vuln-monitor.git](https://github.com/your-username/vuln-monitor.git)
+   cd vuln-monitor
+
+2.Create and activate a virtual environment:
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+3.Install dependencies:
+```bash
+pip install -r requirements.txt
+Configure environment variables:
+Create a .env file in the root directory in UTF-8 encoding without BOM and add your credentials:
+```
+4.Configure environment variables:
+Create a .env file in the root directory in UTF-8 encoding without BOM and add your credentials:
+```Фрагмент кода
+BOT_TOKEN=your_telegram_bot_token_here
+CHAT_ID=your_telegram_chat_id_here
+Run the monitor:
+```
+5.Run the monitor:
+```Bash
+python main.py
+```
+GitHub Actions Automation
 To run the monitor automatically on a schedule:
-1. Push your code to a GitHub repository.
-2. Go to Settings -> Secrets and variables -> Actions in your repository.
-3. Add BOT_TOKEN and CHAT_ID as repository secrets.
-4. The workflow in .github/workflows/check.yml will automatically check for vulnerabilities every 6 hours or upon manual dispatch.
+
+Push your code to a GitHub repository.
+
+Go to Settings -> Secrets and variables -> Actions in your repository.
+
+Add BOT_TOKEN and CHAT_ID as repository secrets.
+
+The workflow in .github/workflows/check.yml will automatically check for vulnerabilities every 6 hours or upon manual dispatch.
